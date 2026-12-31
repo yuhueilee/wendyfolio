@@ -1,8 +1,6 @@
 name: Unit Tests
 
-on:
-    pull_request:
-    workflow_dispatch: # started by dependabot-merge.yml
+on: [pull_request]
 
 jobs:
     tests:

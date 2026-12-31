@@ -1,7 +1,7 @@
 # https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 #
-# PRs open at 06:00 on Saturday so CI is finished before
-# .github/workflows/dependabot-merge.yml merges the patch updates at 09:00.
+# Patch updates are merged once CI passes, see
+# .github/workflows/dependabot-auto-merge.yml.
 
 version: 2
 updates:
@@ -10,7 +10,7 @@ updates:
     schedule:
       interval: "weekly"
       day: "saturday"
-      time: "06:00"
+      time: "09:00"
       timezone: "Asia/Taipei"
     # A dependency joins the first group it matches. Patch and minor updates are
     # kept apart because one minor update makes the whole PR need a manual merge.
