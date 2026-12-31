@@ -1,14 +1,19 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
 # https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+#
+# PRs open at 06:00 on Saturday so CI is finished before
+# .github/workflows/dependabot-merge.yml merges the patch updates at 09:00.
 
 version: 2
 updates:
-  - package-ecosystem: "npm" # See documentation for possible values
-    directory: "/" # Location of package manifests
+  - package-ecosystem: "npm"
+    directory: "/"
     schedule:
       interval: "weekly"
+      day: "saturday"
+      time: "06:00"
+      timezone: "Asia/Taipei"
+    # A dependency joins the first group it matches. Patch and minor updates are
+    # kept apart because one minor update makes the whole PR need a manual merge.
     groups:
       cloudflare-next-runtime:
         patterns:
@@ -17,3 +22,22 @@ updates:
           - "react-dom"
           - "@opennextjs/cloudflare"
           - "wrangler"
+        update-types:
+          - "minor"
+          - "patch"
+      patch:
+        update-types:
+          - "patch"
+      minor:
+        update-types:
+          - "minor"
+      security-patch:
+        applies-to: "security-updates"
+        update-types:
+          - "patch"
+    ignore:
+      # Both majors currently fail CI and need a manual migration.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "tailwindcss"
+        update-types: ["version-update:semver-major"]

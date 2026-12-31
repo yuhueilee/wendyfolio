@@ -1,0 +1,39 @@
+name: Merge Dependabot patch updates
+
+on:
+  schedule:
+    - cron: '0 1 * * 6' # Saturday 09:00 in Taipei (UTC+8)
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: List the PRs that would be merged without merging them
+        type: boolean
+        default: true
+
+concurrency:
+  group: dependabot-merge
+
+permissions:
+  actions: write # start the unit tests and the production deployment
+  checks: read
+  contents: write
+  pull-requests: write
+  statuses: read
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Merge patch updates
+        run: node scripts/merge-dependabot.mjs ${{ inputs.dry-run && '--dry-run' || '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
