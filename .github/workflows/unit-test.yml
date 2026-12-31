@@ -18,6 +18,8 @@ jobs:
                   node-version: ${{ matrix.node-version }}
             - name: npm install
               run: npm ci
+            - name: Lint
+              run: npm run lint
             - name: Check generated profile
               run: npm run check:profile
             - name: tests
